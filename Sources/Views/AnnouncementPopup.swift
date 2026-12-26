@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //
 //  AnnouncementPopup.swift
-//  开屏公告弹窗：公众号 / 抖音跳转 / 邮箱展示，底部「我已了解」关闭。
+//  开屏公告弹窗：公众号 / 抖音跳转，底部「我已了解」关闭。
 //  独立新增文件，只在 WCLabApp 入口以 overlay 挂载，不影响任何原有功能。
 //
 
@@ -12,6 +12,9 @@ struct AnnouncementPopupView: View {
     /// 点「我已了解」后由外部关闭弹窗。
     var onDismiss: () -> Void
 
+    /// 动画状态：出现时卡片弹性放大 + 淡入、遮罩淡入；关闭时缩小淡出后再移除。
+    @State private var animateIn = false
+
     private let douyinURL = URL(string: "https://v.douyin.com/EilPT7BabrE/")!
 
     var body: some View {
@@ -21,6 +24,7 @@ struct AnnouncementPopupView: View {
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
                 .onTapGesture { }
+                .opacity(animateIn ? 1 : 0)
 
             VStack(spacing: 0) {
                 VStack(spacing: 6) {
@@ -71,26 +75,11 @@ struct AnnouncementPopupView: View {
                         }
                     }
                     .buttonStyle(.plain)
-
-                    // 邮箱
-                    popupRow {
-                        Image(systemName: "envelope.fill")
-                            .font(.title3)
-                            .foregroundStyle(Color.accentColor)
-                            .frame(width: 28)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: "邮箱")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            Text(verbatim: "0@0.com")
-                                .font(.subheadline.weight(.medium))
-                        }
-                    }
                 }
                 .padding(.horizontal, 20)
 
                 // 我已了解：点击关闭弹窗
-                Button(action: onDismiss) {
+                Button(action: dismiss) {
                     Text(verbatim: "我已了解")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
@@ -106,6 +95,23 @@ struct AnnouncementPopupView: View {
                         in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .shadow(color: .black.opacity(0.2), radius: 24, y: 8)
             .padding(.horizontal, 32)
+            .scaleEffect(animateIn ? 1 : 0.82)
+            .opacity(animateIn ? 1 : 0)
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.42, dampingFraction: 0.78)) {
+                animateIn = true
+            }
+        }
+    }
+
+    /// 关闭：先播缩小 + 淡出动画，动画结束后再通知外部移除视图。
+    private func dismiss() {
+        withAnimation(.easeIn(duration: 0.22)) {
+            animateIn = false
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
+            onDismiss()
         }
     }
 
