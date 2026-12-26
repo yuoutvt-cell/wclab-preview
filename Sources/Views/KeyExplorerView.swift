@@ -41,7 +41,7 @@ struct KeyExplorerView: View {
                                         .lineLimit(2)
                                     Spacer(minLength: 6)
                                     if rec.isLabManaged {
-                                        Text("WCLab")
+                                        Text(verbatim: "Xue微信实验室")
                                             .font(.caption2)
                                             .foregroundStyle(.tint)
                                     }

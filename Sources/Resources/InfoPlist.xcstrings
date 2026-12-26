@@ -8,25 +8,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "WCLab Pop"
+            "value" : "Xue微信实验室"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WCLab Pop"
+            "value" : "Xue微信实验室"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "微信实验室弹窗版"
+            "value" : "Xue微信实验室"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "微信實驗室彈窗版"
+            "value" : "Xue微信实验室"
           }
         }
       }

@@ -22,7 +22,7 @@ targets:
         REGISTER_APP_GROUPS: YES
         GENERATE_INFOPLIST_FILE: YES
         # 显示名按语言放在 InfoPlist.xcstrings，这里是英文原文。
-        INFOPLIST_KEY_CFBundleDisplayName: WCLab Pop
+        INFOPLIST_KEY_CFBundleDisplayName: Xue微信实验室
         INFOPLIST_KEY_CFBundleDevelopmentRegion: en
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
