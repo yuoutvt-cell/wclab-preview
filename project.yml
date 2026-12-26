@@ -15,14 +15,14 @@ targets:
           enabled: 1
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.huami.wclab
+        PRODUCT_BUNDLE_IDENTIFIER: com.huami.wclab.xue
         PRODUCT_NAME: WCLab
         DEVELOPMENT_TEAM: ""
         CODE_SIGN_STYLE: Automatic
         REGISTER_APP_GROUPS: YES
         GENERATE_INFOPLIST_FILE: YES
         # 显示名按语言放在 InfoPlist.xcstrings，这里是英文原文。
-        INFOPLIST_KEY_CFBundleDisplayName: WCLab
+        INFOPLIST_KEY_CFBundleDisplayName: WCLab Pop
         INFOPLIST_KEY_CFBundleDevelopmentRegion: en
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
