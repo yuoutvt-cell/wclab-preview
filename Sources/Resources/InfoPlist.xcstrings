@@ -8,25 +8,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Xue微信实验室"
+            "value" : "Xue微信实验室（优化版）"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xue微信实验室"
+            "value" : "Xue微信实验室（优化版）"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xue微信实验室"
+            "value" : "Xue微信实验室（优化版）"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xue微信实验室"
+            "value" : "Xue微信实验室（优化版）"
           }
         }
       }

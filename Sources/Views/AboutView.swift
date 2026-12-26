@@ -12,7 +12,7 @@ struct AboutView: View {
             Section {
                 HStack(spacing: 10) {
                     BrandMark(size: 40)
-                    Text(verbatim: "Xue微信实验室")
+                    Text(verbatim: "Xue微信实验室（优化版）")
                         .font(.headline)
                 }
                 .padding(.vertical, 2)
